@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard | HandVision</title>
+    <script type="text/javascript"
+        src="/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=Kq8CqwynTA7C0V9sa3CZCMuCZzo7Dvg9i-v6qiOHSczNbM6IXZA3_Po4rdm4YDYF_bknnpn05i5ixP3FBLSTME7_pCpqoDhE1tFj0h1Vhqz9WyAWFOWPkfLEP-rf9mCnnQxVZ-HHMz5FmTqR7cDAzwRnmd0UKMPgldI0FQswW_08Q9XkPzZFl1zgy6vkk_ARf-fuYOmZEP7Dua2-6AyyQJqQqpCnRLSClk28aIUwQCK2VyWwuNfCgMImtjFbfb_0Y8nzfQedvItQ0YiRnpxxM3zeNEMcyDtcHwORk-D5vW2LTEQfBhQi8B-oNJZqKt9bhUaaTDVYFYcKAv0pIdfu2j0AqGINQqUoFg6iM5zeUSq0kQn3tYFb6Uw4R8MHhqS2FC79FoxydWB9BM0ZHpbFolReLIf98TUvp12bPLX-QLHq6UPl1VlaWESuJwpNEw6pDZEllO72PT68W87NiL4SmrhCaA9nRQ3bHlUiCmrEr6PPGBEWdqQeKpCACGvfXJPW8Pn3p4Nnj-h4HCgAeqiBoYkwaIM_cDftrz39lucLy1-N2mZNWWxU9MXPKE3OVY-wZ8LQJbW65xBqqJbnaCHnykzVwcqTBlqvGeLzjFFmJz8wAkN9oSGGAK5r_QW4BDWxgTsT96tNxo6OX7d0OMieOxHsQBEfca-GenfixekcPgo"
+        charset="UTF-8"></script>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e1b33, #301934);
+            text-align: center;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Title */
+        h1 {
+            font-size: 55px;
+            font-weight: bold;
+            margin-top: 30px;
+            text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Logo */
+        .logo {
+            position: absolute;
+            left: 10px;
+            top: 7%;
+            width: 225px;
+            transform: translateY(-50%);
+        }
+
+        /* Title Name */
+        .title {
+            position: absolute;
+            left: 200px;
+            top: 4.5%;
+            font-size: 45px;
+            font-weight: bold;
+            color: #ffcc00;
+            text-shadow: 2px 2px 8px rgba(255, 204, 0, 0.8);
+            transform: translateY(-50%);
+        }
+
+        /* Leaderboard Container */
+        .leaderboard-frame {
+            background: #2c2545;
+            width: 900px;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.15);
+            margin: 50px auto;
+        }
+
+        /* Leaderboard Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 22px;
+        }
+
+        th,
+        td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        th {
+            background: #ffcc00;
+            color: #1e1b33;
+            font-size: 24px;
+        }
+
+        /* Rank-based styling */
+        .first-place {
+            background: #ffcc00;
+            color: #1e1b33;
+            font-weight: bold;
+        }
+
+        .second-place {
+            background: #a18dea;
+            color: white;
+            font-weight: bold;
+        }
+
+        .third-place {
+            background: #ff7b00;
+            color: white;
+            font-weight: bold;
+        }
+
+        .other-ranks {
+            background: #2c2545;
+            color: white;
+        }
+
+        /* Top Player Highlight */
+        .top-player {
+            font-size: 30px;
+            font-weight: bold;
+            color: #ffcc00;
+            text-shadow: 2px 2px 10px rgba(255, 204, 0, 0.8);
+            margin-bottom: 20px;
+        }
+
+        /* Back Button */
+        .back-button {
+            font-size: 35px;
+            font-weight: bold;
+            background: #d81b60;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: 0.3s ease;
+            box-shadow: 0px 5px 15px rgba(216, 27, 96, 0.3);
+        }
+
+        .back-button:hover {
+            background: #b0174b;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Leaderboard</h1>
+
+    <!-- Logo and Title -->
+    <img src="{{ url_for('static', filename='greetSources/hv-logo0.png') }}" alt="HandVision Logo" class="logo">
+    <h1 class="title">HandVision</h1>
+
+    <!-- Leaderboard Container -->
+    <div class="leaderboard-frame">
+        <h2>Top Players</h2>
+        <p id="top-player" class="top-player"></p> <!-- Top player will be displayed here -->
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Score</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody id="leaderboard-body">
+                <!-- Dynamic data will be inserted here -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Back Button -->
+    <button class="back-button" id="backButton">🔙 Back</button>
+
+    <script>
+        function fetchLeaderboard() {
+            fetch("/get_leaderboard")
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! Status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log("Leaderboard data:", data); // Debugging log
+                    const leaderboardBody = document.getElementById("leaderboard-body");
+                    const topPlayerElement = document.getElementById("top-player");
+                    leaderboardBody.innerHTML = "";
+
+                    if (!data || data.length === 0) {
+                        topPlayerElement.innerText = "No players yet.";
+                        return;
+                    }
+
+                    topPlayerElement.innerText = `🏆 Top Player: ${data[0].name} - ${data[0].score} Points`;
+
+                    data.forEach((player, index) => {
+                        let row = document.createElement("tr");
+                        row.classList.add(index === 0 ? "first-place" : index === 1 ? "second-place" : index === 2 ? "third-place" : "other-ranks");
+                        row.innerHTML = `<td>${index + 1}</td><td>${player.name}</td><td>${player.score}</td><td>${player.date}</td>`;
+                        leaderboardBody.appendChild(row);
+                    });
+                })
+                .catch(error => console.error("❌ Error fetching leaderboard:", error));
+        }
+
+        function closeCamera() {
+            fetch("/guess_release_camera", { method: "POST" })
+                .then(() => console.log("📷 Camera closed successfully."))
+                .catch(error => console.error("❌ Error closing camera:", error));
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            fetchLeaderboard(); // Fetch leaderboard when page loads
+
+            let backButton = document.getElementById("backButton");
+            if (backButton) {
+                backButton.addEventListener("click", function () {
+                    closeCamera();
+                    setTimeout(() => {
+                        window.location.href = "http://127.0.0.1:5001"; // Adjust as needed
+                    }, 500);
+                });
+            } else {
+                console.error("❌ Back button not found!");
+            }
+        });
+
+        // Auto-refresh leaderboard every 10 seconds
+        setInterval(fetchLeaderboard, 10000);
+
+        window.addEventListener("beforeunload", function () {
+            fetch("/release_camera", { method: "POST" });
+        });
+
+        document.addEventListener("contextmenu", function (event) {
+            event.preventDefault();
+        });
+
+        document.addEventListener("keydown", function (event) {
+            if (
+                event.ctrlKey && (event.key === "u" || event.key === "U") ||
+                event.ctrlKey && event.shiftKey && (event.key === "I" || event.key === "i") ||
+                event.key === "F12"
+            ) {
+                event.preventDefault();
+            }
+        });
+    </script>
+</body>
+
+</html>

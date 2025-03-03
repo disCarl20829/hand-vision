@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Sign Language Page</title>
+    <script type="text/javascript" src="/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=bIy6xm7jPntspM3SD9-7yY7A57O25m5PKyKOlk2gp4npRPAsS3icncRMI6wx61RCok3bV3I2AOK9YVnDSff1WeE8dLu9jq7zRAKdGAPDPGTr_9esfzi_yAlIMf6fH_jpxfw6y5cadZMZ847_DKSES8DdQp-ZGWD0cHAd2xvupvCMUiTyer-vGsgsqLCd60vBATlqNA6hQEFF--p1cFKNU7Q2A8ehiwxx3Kdx4sAQ_lAEYeYFyI7ILXOE8-z_b1Exb2oTWxgyvSOBhXcNeLRvLbf8GHGDY86egP2S3kvJqxmAD_0TXUjxrPVNK0fUKAhk_K_q_o9yjmDcPlRBSmILms-ALDZC1vy2c8HrQpxEtd9xf7gj2Y2Yev8rB0ocbc-vY6_UTGkqU-fpVQHUr_WXPVncMHt_fQrZUMge1lLVZG022wWUv0F8xr0Y6zEfdL9fvENTszxccuRejjBiBcTMSvdqdNMLxbH_M_chfFcx5L4JFJvwc2wJDnABCOBMZspH-aqKGN1NgoVCCbON-P672m6iWeBOH1JJwn_E-R_3433nXpmpuggA4lhG67gUuXaR1eTT9u7tYFI7ELK5VZGEITpqrvUGMDW-5_RBJrEKmWOmY0HZV8VDdYEx59z_qmT89wzQRQJ6be9YIe9uRUpJKg" charset="UTF-8"></script><style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            text-align: center;
+            color: #333;
+            margin: 0;
+            overflow: hidden;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            position: relative;
+        }
+        .background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('greetSources/unit0.png') no-repeat center center/cover;
+            opacity: 0.2;
+            z-index: -1;
+        }
+        .logo {
+            width: 120px;
+            animation: fadeIn 2s ease-in-out;
+            margin-bottom: 20px;
+        }
+        .title-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px 40px;
+            border-radius: 20px;
+            margin: 20px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        .title-box:hover {
+            transform: scale(1.02);
+        }
+        .title-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+        .characters {
+            width: 120px;
+            height: auto;
+        }
+        .button {
+            background: url('greetSources/buttons0.png') no-repeat center center/cover;
+            width: 180px;
+            height: 60px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s;
+            margin-top: 20px;
+        }
+        .button:hover {
+            transform: scale(1.1);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="background"></div>
+        <img src="greetSources/hv-logo0.png" alt="Logo" class="logo">
+        <div class="title-box" role="banner">
+            <img src="greetSources/girlboy-10.png" alt="Sign Language Characters" class="characters">
+            <span class="title-text">MAKE A GESTURE, DISCOVER A LETTER</span>
+        </div>
+        <button class="button" aria-label="Start Learning Sign Language"></button>
+    </div>
+</body>
+</html>

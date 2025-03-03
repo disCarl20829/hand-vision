@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minigames | HandVision</title>
+    <script type="text/javascript"
+        src="/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=krHqSiOfQzsqBcwMJP4V_OddyYlZGMvaM-_5QSuXzP85K1zCFSdUylbT4_MTePeMTyaHyzmpaiUYCxbJT1sLTllpkT18I19VO3QQRBlhTpoqNrodkcCdBPOQH9J9QhCpkuGMr5RqvW-G3zMg840lWiP5-drnkuVNwhhyO6i2v-JxA6jvRc1-Ci0Eqn26FgMlmoagcPHYkhncf8FfABQ5zzxWnR5bRJSx1FmPT9YzQA5dstny80JzTCbAbrR3NBQNcthJ52NJSvRGob2q-kcauzQBSJi5Xpvm_Sbd99Y4yDMJLdAJ_jJjEnLlbp2B2YYE0lNUFW3UHvNDpHxDQX6ktUBrtod2muNWvh_39mnJMkr9BOYPjjN39CLAWegzqkwQxg486TqdP4Fou1lAYSuWLlfVAjFMRhy2XW2h_fT7I8FXKuIb5TGjK3FV0djXqzWpWmi8g_6pjhzcDjCaFkkeabtS0NtfkEq4Koja-21we1XW_eDlNxTgAjKYSRaChQF7_0FI-LfNGEW-DJuvG3q8RsWQP2TkuwxjJlI0Y9zPQGbMZi7o9XjD2JwsDm2VOyeI-qT_72j5u0AyJDvJKpSLKgHzRn-_QwKSkKPggrDxL-Jr1iycau_REY--zAhvajlWaLuz8Czzc6Ajj6eSiNZcx79cYInlVTcHG3zNTC9DXDU"
+        charset="UTF-8"></script>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e1b33, #301934);
+            text-align: center;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Title */
+        h1 {
+            font-size: 55px;
+            font-weight: bold;
+            margin-top: 30px;
+            text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Logo */
+        .logo {
+            position: absolute;
+            left: 10px;
+            top: 7%;
+            width: 225px;
+            transform: translateY(-50%);
+        }
+
+        /* Title Name */
+        .title {
+            position: absolute;
+            left: 200px;
+            top: 4.5%;
+            font-size: 45px;
+            font-weight: bold;
+            color: #ffcc00;
+            text-shadow: 2px 2px 8px rgba(255, 204, 0, 0.8);
+            transform: translateY(-50%);
+        }
+
+        /* Game Cards */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .game-card {
+            background: #2c2545;
+            color: white;
+            width: 550px;
+            border-radius: 15px;
+            text-align: center;
+            padding: 20px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .game-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0px 0px 25px rgba(255, 204, 0, 0.5);
+        }
+
+        /* Game Image */
+        .game-image {
+            width: 90%;
+            background: #3f3063;
+            border-radius: 15px;
+            padding: 10px;
+            margin-bottom: 30px;
+        }
+
+        .game-image img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        /* Game Title */
+        .game-title {
+            font-size: clamp(28px, 4vw, 35px);
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #ffcc00;
+        }
+
+        /* Game Description */
+        .game-description {
+            font-size: clamp(18px, 2vw, 22px);
+            text-align: justify;
+            padding: 0 15px;
+        }
+
+        /* Player Info */
+        .player-info {
+            margin-top: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffcc00;
+        }
+
+        /* Back Button */
+        .back-button {
+            font-size: 35px;
+            background: #d81b60;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 40px;
+            transition: 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #b0174b;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Minigames</h1>
+
+    <!-- Logo and Title -->
+    <img src="{{ url_for('static', filename='greetSources/hv-logo0.png') }}" alt="HandVision Logo" class="logo">
+    <h1 class="title">HandVision</h1>
+
+    <!-- Player Info -->
+    <div class="player-info" id="player-info">Loading player info...</div>
+
+    <!-- Minigames Container -->
+    <div class="container">
+        <!-- GestureSpell Game -->
+        <div id="start-spelling" class="game-card">
+            <div class="game-image">
+                <img src="{{ url_for('static', filename='mainSources/minigame1.jpg') }}" alt="GestureSpell">
+            </div>
+            <div class="game-title">GestureSpell</div>
+            <div class="game-description">Spell words using hand gestures captured by the camera!</div>
+        </div>
+
+        <!-- Guess the Letter Game -->
+        <div id="start-guess" class="game-card">
+            <div class="game-image">
+                <img src="{{ url_for('static', filename='mainSources/minigame2.jpg') }}" alt="Guess the Letter">
+            </div>
+            <div class="game-title">Guess the Letter</div>
+            <div class="game-description">Form sign language letters and let the camera guess what you're signing!</div>
+        </div>
+    </div>
+
+    <!-- Back Button -->
+    <button class="back-button" id="backButton">🔙 Back</button>
+
+    <script>
+        let playerName = localStorage.getItem("playerName");
+
+        function askPlayerName() {
+            let name = prompt("Enter your name to start playing:");
+            if (name) {
+                localStorage.setItem("playerName", name);
+                fetchScore(name);
+            }
+        }
+
+        function fetchScore(name) {
+            fetch(`/get_score?player=${encodeURIComponent(name)}`)
+                .then(response => response.json())
+                .then(data => {
+                    // Use the local 'name' variable instead of data.player
+                    document.getElementById("player-info").innerText = `Player: ${name} | Score: ${data.total_score}`;
+                    localStorage.setItem("playerScore", data.total_score);
+                })
+                .catch(() => {
+                    document.getElementById("player-info").innerText = `Player: ${name} | Score: 0`;
+                });
+        }
+
+        if (!playerName) {
+            askPlayerName();
+        } else {
+            fetchScore(playerName);
+        }
+
+        document.getElementById("start-spelling").addEventListener("click", function () {
+            fetch("/release_camera", { method: "POST" })
+                .then(() => window.location.href = "/spelling");
+        });
+
+        document.getElementById("start-guess").addEventListener("click", function () {
+            fetch("/release_camera", { method: "POST" })
+                .then(() => window.location.href = "/guess");
+        });
+
+        document.getElementById("backButton").addEventListener("click", function () {
+            window.location.href = "http://127.0.0.1:5001";
+        });
+    </script>
+</body>
+
+</html>

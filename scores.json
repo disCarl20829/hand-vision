@@ -1,0 +1,22 @@
+[
+    {
+        "name": "Guest",
+        "score": 0,
+        "date": "2025-03-03"
+    },
+    {
+        "name": "Brent",
+        "score": 2,
+        "date": "2025-03-03"
+    },
+    {
+        "name": "Carlos",
+        "score": 1,
+        "date": "2025-03-03"
+    },
+    {
+        "name": "John",
+        "score": 0,
+        "date": "2025-03-03"
+    }
+]

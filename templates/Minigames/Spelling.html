@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minigames | GestureSpell</title>
+    <script type="text/javascript"
+        src="/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=w5h-2zQ5Gpm2BCPVXV5Z_dqz-e9FyEf9Crh_rFSO9EOpuE3_fiiLrMcrrIRKRqvqA-MkzGWN8ccBtT8DuvZ4i7KqxDFrtwW5ylCjWlH5IMMiJxf1Sj767djhK0G1HkFHkxFbcLnlUfXRz3_nW0hzNFhTWyCCDND8baojTyG0nGkwCR--gQ8kNqjHvF7IiqlIZZmdJItVxRw4SdjBwtHfWjjpC-7eWx-3jGtkbKFxpRCV9OCVIu0hoGvAlxJk9kYrCW_moTxswHca0yoJ618SdnZocvb106X5qxznzdajDHjMrYhPyfJZDx5R5b-3mLxlBf2nC3OAY0VPppFSbRCQ6Hej5yqf6sUg_rXut8G120ENIxH9qElQUPXC2pEjM5fIVt_9lS_jmvmb1jCLu465Cy7jeId-eej3JxEHwHVfNIvXmGhh_xk1Zy6l3qT5J69QA5ifyzT9xsWjZyvFEMTeOzW0fKDpVjXx_Mc_qXN0wFgb6opBrJrqwHA-KCzoK5lp1eQ8O_RaKBoBXPHhQalps7TvWl5YgOtGxhatX-n6ocfaNz7XSC236XwaOX8GXJgiAZ27On5GpoA8aTIrWr3HCpq5jtOCVBRfTPaYnrcG4ZuF3dGwvNO9FoS44V7wAjC68yQznXM4zQE1RjkRQWU_3PVlo98gqJF6WvWT-5374Y4"
+        charset="UTF-8"></script>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            background-color: #1e1b33;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Title */
+        h1 {
+            font-size: 50px;
+            font-weight: bold;
+            text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Logo */
+        .logo {
+            position: absolute;
+            left: 10px;
+            top: 7%;
+            width: 225px;
+            transform: translateY(-50%);
+        }
+
+        /* Title Name */
+        .title {
+            position: absolute;
+            left: 200px;
+            top: 4.5%;
+            font-size: 45px;
+            font-weight: bold;
+            color: #ffcc00;
+            text-shadow: 2px 2px 8px rgba(255, 204, 0, 0.8);
+            transform: translateY(-50%);
+        }
+
+        /* Layout - Flexbox */
+        .content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 50px;
+            gap: 40px;
+        }
+
+        /* Video Container */
+        #video-container {
+            position: relative;
+            top: 50px;
+            padding: 20px;
+            background: #2c2545;
+            border-radius: 15px;
+            box-shadow: 0px 0px 25px rgba(255, 255, 255, 0.15);
+        }
+
+        #video-feed {
+            width: 1250px;
+            height: 850px;
+            border-radius: 12px;
+            border: 5px solid #ffcc00;
+        }
+
+        /* Game Container */
+        #game-container {
+            padding: 25px;
+            width: 400px;
+            background: #3f3063;
+            border-radius: 12px;
+            box-shadow: 0px 0px 20px rgba(255, 204, 0, 0.7);
+            transition: 0.3s ease-in-out;
+            text-align: center;
+        }
+
+        #game-container:hover {
+            box-shadow: 0px 0px 30px rgba(255, 204, 0, 1);
+            transform: scale(1.05);
+        }
+
+        .game-info {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 10px;
+            color: #76c7c0;
+        }
+
+        #detected-letter {
+            font-size: 55px;
+            font-weight: bold;
+            color: #ffcc00;
+            text-shadow: 2px 2px 10px rgba(255, 204, 0, 0.8);
+        }
+
+        #target-word {
+            color: #ffcc00;
+            font-size: 34px;
+        }
+
+        #current-word {
+            color: #76c7c0;
+            font-size: 30px;
+        }
+
+        #score {
+            font-size: 26px;
+            color: #ffcc00;
+            margin-top: 10px;
+        }
+
+        .button {
+            margin-top: 20px;
+            padding: 18px 35px;
+            font-size: 24px;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        #newWordButton {
+            background-color: #2196F3;
+            color: white;
+            box-shadow: 0px 5px 12px rgba(33, 150, 243, 0.3);
+        }
+
+        #newWordButton:hover {
+            background-color: #1976D2;
+            transform: scale(1.05);
+        }
+
+        /* Back Button */
+        #back-container {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        #backButton {
+            position: relative;
+            top: 50px;
+            padding: 18px 35px;
+            font-size: 24px;
+            font-weight: bold;
+            background-color: #d81b60;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            box-shadow: 0px 5px 12px rgba(216, 27, 96, 0.3);
+        }
+
+        #backButton:hover {
+            background-color: #b0174b;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Logo and Title -->
+    <img src="{{ url_for('static', filename='greetSources/hv-logo0.png') }}" alt="HandVision Logo" class="logo">
+    <h1 class="title">HandVision</h1>
+
+    <h1>GestureSpell</h1>
+
+    <!-- Display Player Name -->
+    <h2 id="player-name"></h2>
+
+    <!-- Flexbox Layout for Camera and Game -->
+    <div class="content">
+        <div id="video-container">
+            <img id="video-feed" src="{{ url_for('spelling.video_feed') }}" width="1220" height="720">
+        </div>
+
+        <div id="game-container">
+            <p class="game-info">Current Letter: <span id="detected-letter">-</span></p>
+            <p class="game-info">Spell the word: <span id="target-word"></span></p>
+            <p class="game-info">Your attempt: <span id="current-word"></span></p>
+            <p id="score">Score: 0</p>
+            <button id="newWordButton" class="button">🔄 New Word</button>
+        </div>
+    </div>
+
+    <!-- Back Button -->
+    <div id="back-container">
+        <button id="backButton">🔙 Back to Main</button>
+    </div>
+
+    <script>
+        var words = ["CAT", "DOG", "SUN", "MOON", "STAR", "DEER", "HAT", "ICT"];
+        var targetWord = "";
+        var currentWord = "";
+        var playerName = localStorage.getItem("playerName") || "Guest";
+
+        function fetchTotalScore() {
+            fetch(`/get_score?player=${encodeURIComponent(playerName)}`)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById("score").innerText = "Score: " + data.total_score;
+                })
+                .catch(error => console.error("❌ Error fetching score:", error));
+        }
+
+        function startNewWord() {
+            targetWord = words[Math.floor(Math.random() * words.length)];
+            currentWord = "";
+            document.getElementById("target-word").innerText = targetWord;
+            document.getElementById("current-word").innerText = "";
+        }
+
+        function updateDetectedLetter(letter) {
+            document.getElementById("detected-letter").innerText = letter;
+
+            if (letter === targetWord[currentWord.length]) {
+                currentWord += letter;
+                document.getElementById("current-word").innerText = currentWord;
+            }
+
+            if (currentWord === targetWord) {
+                updateScore(5);  // Add 5 points when a word is completed
+                startNewWord();
+            }
+        }
+
+        function updateScore(points) {
+            fetch("/update_score", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ player: playerName, points: points })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById("score").innerText = "Score: " + data.total_score;
+                })
+                .catch(error => console.error("❌ Error updating score:", error));
+        }
+
+        setInterval(() => {
+            fetch("/get_letter")
+                .then(response => response.json())
+                .then(data => data.letter && updateDetectedLetter(data.letter))
+                .catch(console.error);
+        }, 1000);
+
+        document.getElementById("newWordButton").addEventListener("click", startNewWord);
+        document.getElementById("backButton").addEventListener("click", () => window.location.href = "/minigames");
+
+        document.addEventListener("DOMContentLoaded", () => {
+            startNewWord();
+            fetchTotalScore();  // Fetch score on page load
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minigames | Guess That Letter</title>
+    <script type="text/javascript" src="/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=bHNNq22gtFWoLcBMyw5eVN1bQMDCkv3aEs3BTBD-BpL45Dgxsb8MSXdKIA8xVfo-RNSeoe8L4og-L0purssU2TZpLceHp4SfE3C04hqVDwoD3Y7f3Jt3GnE9T0QwT6eX6Z1BYeIW351XV6LxHHeKRpH7tIAZ70t5iRDWLL1WmWlce-sh5ftE_Br5lNeKMcz0AqyLvuv9lqfdul6QU75s_9NJGOHCvKoWVNy7p7---ntV9AvYf4ukVP3xb86NxwpvR5w7RKLE0JRZOgy4UsDl5WQAmlaGDxd41KO05uhrTG0uzT9F1uHlV8wY-AZh2OykFOFWuusP9T82m37tyW6vmWTXsmIkqP6_z_aWsWP_sakE4BUB2XC0kLHkBzPrldMiR3FyIk7jwD8hLnb72fYeKOtGur-X8lpDYEX1IGO7DKAyrSqVMlM374yt2rbhh88bEVLcpUKadbe9IajUOOzQk1zHeDyCIVEVKokjrL-95gRLwx-DZDicQAhVJXR2iVk8nPzE2SPUHzygcmKiNfiXjuy2KVBBNuAunGRetdiIAUE0slk3fSdjyyIJkl7_dcEHrWRzKYNVfdGQQFMKrXihnQJ23iJBTIygxU72DjY1IuC_f1LyYi_vxJ1ASKyH1_7Q3Ygx24czyDVJSgmxNd455Q" charset="UTF-8"></script><style>
+        /* General Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            background-color: #1e1b33;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Title */
+        h1 {
+            font-size: 50px;
+            font-weight: bold;
+            text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .logo {
+            position: absolute;
+            left: 10px;
+            top: 7%;
+            width: 225px;
+            transform: translateY(-50%);
+        }
+
+        .title {
+            position: absolute;
+            left: 200px;
+            top: 4.5%;
+            font-size: 45px;
+            font-weight: bold;
+            color: #ffcc00;
+            text-shadow: 2px 2px 8px rgba(255, 204, 0, 0.8);
+            transform: translateY(-50%);
+        }
+
+        .content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 50px;
+            gap: 40px;
+        }
+
+        #video-container {
+            position: relative;
+            top: 50px;
+            padding: 20px;
+            background: #2c2545;
+            border-radius: 15px;
+            box-shadow: 0px 0px 25px rgba(255, 255, 255, 0.15);
+        }
+
+        #video-feed {
+            width: 1250px;
+            height: 850px;
+            border-radius: 12px;
+            border: 5px solid #ffcc00;
+        }
+
+        #game-container {
+            padding: 25px;
+            width: 400px;
+            background: #3f3063;
+            border-radius: 12px;
+            box-shadow: 0px 0px 20px rgba(255, 204, 0, 0.7);
+            transition: 0.3s ease-in-out;
+            text-align: center;
+        }
+
+        #game-container:hover {
+            box-shadow: 0px 0px 30px rgba(255, 204, 0, 1);
+            transform: scale(1.05);
+        }
+
+        .game-info {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 10px;
+            color: #76c7c0;
+        }
+
+        #target-letter {
+            font-size: 55px;
+            font-weight: bold;
+            color: #ffcc00;
+            text-shadow: 2px 2px 10px rgba(255, 204, 0, 0.8);
+        }
+
+        #detected-letter {
+            font-size: 55px;
+            font-weight: bold;
+            color: #76c7c0;
+            text-shadow: 2px 2px 10px rgba(118, 199, 192, 0.8);
+        }
+
+        #score {
+            font-size: 40px;
+            color: #ffcc00;
+        }
+
+        .button {
+            margin-top: 20px;
+            padding: 18px 35px;
+            font-size: 24px;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        #newLetterButton {
+            background-color: #2196F3;
+            color: white;
+            box-shadow: 0px 5px 12px rgba(33, 150, 243, 0.3);
+        }
+
+        #newLetterButton:hover {
+            background-color: #1976D2;
+            transform: scale(1.05);
+        }
+
+        #backButton {
+            position: relative;
+            top: 50px;
+            padding: 18px 35px;
+            font-size: 24px;
+            font-weight: bold;
+            background-color: #d81b60;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            box-shadow: 0px 5px 12px rgba(216, 27, 96, 0.3);
+        }
+
+        #backButton:hover {
+            background-color: #b0174b;
+            transform: scale(1.05);
+        }
+
+        #back-container {
+            margin-top: 40px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Guess the Letter with Hand Signs</h1>
+
+    <img src="{{ url_for('static', filename='greetSources/hv-logo0.png') }}" alt="HandVision Logo" class="logo">
+    <h1 class="title">HandVision</h1>
+
+    <div class="content">
+        <div id="video-container">
+            <img id="video-feed" src="{{ url_for('guess_bp.video_feed') }}" width="1250" height="850">
+        </div>
+
+        <div id="game-container">
+            <p class="game-info">Target Letter: <span id="target-letter">-</span></p>
+            <p class="game-info">Your Guess: <span id="detected-letter">-</span></p>
+            <p class="game-info">Score: <span id="score">0</span></p>
+            <button id="newLetterButton" class="button">🔄 New Letter</button>
+        </div>
+    </div>
+
+    <div id="back-container">
+        <button id="backButton" class="button">🔙 Back to Main</button>
+    </div>
+
+    <script>
+        var playerName = localStorage.getItem("playerName") || "Guest";
+    
+        function fetchScore() {
+            fetch(`/get_score?player=${playerName}`)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById("score").innerText = data.total_score;
+                    localStorage.setItem("playerScore", data.total_score);
+                })
+                .catch(error => console.error("❌ Error fetching score:", error));
+        }
+    
+        function updateScore(points) {
+            fetch("/update_score", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ player: playerName, points: points })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById("score").innerText = data.total_score;
+                    localStorage.setItem("playerScore", data.total_score);
+                })
+                .catch(error => console.error("❌ Error updating score:", error));
+        }
+    
+        function fetchGameData() {
+            fetch("/get_guess_data")  // ✅ Fixed API call
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById("target-letter").innerText = data.target || "-";
+                    document.getElementById("detected-letter").innerText = data.letter || "-";
+    
+                    if (data.letter === data.target) {
+                        updateScore(1);
+                        requestNewLetter();
+                    }
+                })
+                .catch(error => console.error("❌ Error fetching data:", error));
+        }
+    
+        function requestNewLetter() {
+            fetch("/reset_guess", { method: "POST" })
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById("target-letter").innerText = data.new_target;
+                })
+                .catch(error => console.error("❌ Error getting new letter:", error));
+        }
+    
+        document.addEventListener("DOMContentLoaded", function () {
+            fetchScore();
+            setInterval(fetchGameData, 1500);
+            document.getElementById("newLetterButton").addEventListener("click", requestNewLetter);
+            document.getElementById("backButton").addEventListener("click", () => window.location.href = "/minigames");
+        });
+    </script>
+</body>
+
+</html>
