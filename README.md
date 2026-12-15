@@ -36,3 +36,6 @@ MIT, subject to separate rights for third-party assets and model/training data.
 
 ## Model restoration update
 The alphabet labels are now included at `Model/labels.txt`. Place the original binary `keras_model.h5` alongside them before running the application. The model binary has not yet been committed.
+
+## Model availability and licensing
+The trained `Model/keras_model.h5` and original training dataset are proprietary and are not distributed with this repository. The MIT license applies to the published application source, not these assets. To run inference, supply an authorized compatible model with 26 output classes in the order specified by `Model/labels.txt`.
