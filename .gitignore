@@ -5,3 +5,7 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# Proprietary trained model
+*.h5
+*.keras
