@@ -33,3 +33,6 @@ This is a local educational prototype, not a general ASL translator. Static imag
 
 ## License
 MIT, subject to separate rights for third-party assets and model/training data.
+
+## Model restoration update
+The alphabet labels are now included at `Model/labels.txt`. Place the original binary `keras_model.h5` alongside them before running the application. The model binary has not yet been committed.
